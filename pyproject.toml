@@ -1,0 +1,58 @@
+[project]
+name = "linkedin-market-skills"
+version = "0.1.0"
+description = "LinkedIn job market skills analysis with Pydantic AI and Temporal"
+readme = "README.md"
+authors = [
+    { name = "Aryaman Navale", email = "navale.aryaman@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic-ai>=0.0.50",
+    "google-genai>=1.0.0",
+    "temporalio>=1.8.0",
+    "apify-client>=1.8.0",
+    "sqlmodel>=0.0.22",
+    "psycopg[binary]>=3.2.0",
+    "alembic>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "pydantic-settings>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+]
+ui = [
+    "gradio>=5.0.0",
+]
+
+[project.scripts]
+linkedin-market-api = "linkedin_market_skills.cli:run_api"
+linkedin-market-worker = "linkedin_market_skills.cli:run_worker"
+linkedin-market-schedules = "linkedin_market_skills.cli:run_schedules"
+linkedin-market-ui = "linkedin_market_skills.cli:run_ui"
+
+[build-system]
+requires = ["hatchling>=1.18.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/linkedin_market_skills"]
+
+[tool.hatch.build.targets.wheel.sources]
+"linkedin_market_skills" = "src/linkedin_market_skills"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
