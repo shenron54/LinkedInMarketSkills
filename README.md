@@ -1,4 +1,4 @@
-# LinkedIn Market Skills
+# LinkedInMarketSkills
 
 API-first job market analysis: fetch LinkedIn-indexed postings via Apify (Fantastic.jobs), extract and normalize skills with **Pydantic AI**, and orchestrate durable runs with **Temporal**.
 
